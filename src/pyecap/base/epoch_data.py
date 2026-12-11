@@ -243,9 +243,9 @@ class _EpochData:
 
         # Convert event times to indices.
         event_times = self.ts_data._time_to_index(event_times)
-
+#        print(event_times)
         #Check if length of each sample in event_times is consistent
-        if len(np.unique(np.diff(event_times)) == 2):
+        if len(np.unique(np.diff(event_times))) == 2:
             sample_lengths = np.unique(np.diff(event_times), return_counts=True)
             #Find length of short pulses
             s_len = sample_lengths[0][np.argmin(sample_lengths[1])].item()
@@ -268,8 +268,8 @@ class _EpochData:
             corrected_evt_idx.extend(end_segment)
             event_times = np.array(corrected_evt_idx)
 
-        elif len(np.unique(np.diff(event_times)) > 2): #Above code only works if there are only 2 different sample lengths
-            raise Exception('Pulses do not have same number of samples. Pulse sample lengths: ' + str(np.unique(evt_indices_diff)))
+        elif len(np.unique(np.diff(event_times))) > 2: #Above code only works if there are only 2 different sample lengths
+           raise Exception('Pulses do not have same number of samples. Pulse sample lengths: ' + str(np.unique(evt_indices_diff)))
 
         # Create a boolean mask to select relevant times from the time series data.
         indices = np.zeros(self.ts_data.shape[1], dtype=bool)
